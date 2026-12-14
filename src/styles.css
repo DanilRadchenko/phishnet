@@ -1,0 +1,157 @@
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body {
+  font-family: Inter, system-ui, sans-serif;
+  background: #fff;
+  color: #222;
+}
+
+.app { width: 100%; min-height: 100dvh; }
+
+/* Страница на весь экран, содержимое тянется по ширине */
+.card {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  padding: 6rem 8vw 3rem;
+  background: #fff;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.card > * { width: 100%; }
+
+/* ---------- Заголовки ---------- */
+.logo {
+  color: #0d8bff;
+  font-weight: 400;
+  font-size: clamp(3rem, 8vw, 10rem);
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  margin: 0 0 4vw;
+}
+
+.subtitle {
+  color: #0d8bff;
+  font-size: clamp(1.5rem, 5vw, 6rem);
+  line-height: 1.2;
+  margin: 0 0 4vw;
+}
+
+.title {
+  color: #0d8bff;
+  font-weight: 400;
+  font-size: clamp(1.8rem, 5vw, 6rem);
+  line-height: 1.2;
+  margin: 0 0 3vw;
+}
+
+/* ---------- Кнопки ---------- */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2vw;
+  margin-top: 2vw;
+}
+
+.btn {
+  min-width: 22%;
+  background: #0d8bff;
+  color: #fff;
+  border: clamp(2px, 0.2vw, 4px) solid #111;
+  border-radius: clamp(6px, 0.8vw, 16px);
+  padding: 0.1em 0.8em;
+  font: inherit;
+  font-size: clamp(1.3rem, 4.5vw, 5.5rem);
+  line-height: 1.25;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+
+/* Если кнопка одна, она по центру */
+.btn:only-child { margin: 0 auto; }
+
+/* Кнопка «назад» в углу экрана */
+.back {
+  position: fixed;
+  top: 2vw;
+  left: 3vw;
+  background: none;
+  border: none;
+  color: #0d8bff;
+  font-size: clamp(2rem, 4vw, 5rem);
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---------- Формы ---------- */
+.field { display: block; text-align: left; margin-bottom: 2vw; }
+
+.field span {
+  display: block;
+  color: #0d8bff;
+  font-size: clamp(1.1rem, 2.6vw, 3rem);
+  margin-bottom: 0.5vw;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.5em 0.7em;
+  border: 2px solid #ccc;
+  border-radius: clamp(6px, 0.8vw, 16px);
+  font: inherit;
+  font-size: clamp(1.1rem, 2.6vw, 3rem);
+  resize: vertical;
+}
+.field input:focus,
+.field textarea:focus { outline: 3px solid #0d8bff55; border-color: #0d8bff; }
+
+.error { color: #b00020; font-size: clamp(1rem, 2vw, 2.4rem); }
+
+/* ---------- Результат ---------- */
+.alert {
+  text-align: left;
+  border: 2px solid;
+  border-radius: clamp(8px, 1vw, 20px);
+  padding: 2vw 3vw;
+  font-size: clamp(1.2rem, 3vw, 3.4rem);
+}
+.alert p { margin: 0.5vw 0 0; font-size: 0.85em; }
+.alert.high { background: #fde4e4; border-color: #e57373; color: #9b1c1c; }
+.alert.unknown { background: #fff6dc; border-color: #f0d68a; color: #8a6d00; }
+.alert.safe { background: #e8faf0; border-color: #888; color: #111; }
+
+.list {
+  text-align: left;
+  padding-left: 3vw;
+  font-size: clamp(1.2rem, 3vw, 3.4rem);
+}
+.list li { margin-bottom: 1.5vw; }
+.list.high { color: #9b1c1c; }
+.list.unknown { color: #8a6d00; }
+.list.actions { color: #0d8bff; font-weight: 600; }
+
+/* ---------- Телефоны: кнопки одна под другой ---------- */
+@media (max-width: 600px) {
+  .card { padding: 5rem 6vw 2rem; }
+  .row { flex-direction: column; align-items: stretch; gap: 4vw; }
+  .btn { width: 100%; min-width: 0; font-size: 1.5rem; }
+  .logo { margin-bottom: 8vw; }
+  .subtitle, .title { margin-bottom: 8vw; }
+  .back { top: 4vw; left: 5vw; }
+}
