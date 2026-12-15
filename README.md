@@ -6,7 +6,7 @@ To launch this program localy
 3. Use "npm run dev" command
 4. Open http://localhost:5173/ in your web browser
 
-# Video link:
+Video link:
 https://www.youtube.com/watch?v=vw0pPYsSmFE
 
 # Brief Reflection on the Outcome and Key Changes Compared to the Digital Prototype
